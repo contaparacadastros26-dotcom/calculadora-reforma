@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1e1f22);--ink:light-dark(#0b0b0c,#f1f1f2);--mute:light-dark(#5b5e64,#a3a6ad);--line:light-dark(#d3d5d9,#34363b);--acc:#ff4f00;--acct:light-dark(#c73d00,#ff7a3d);--pos:light-dark(#0b7a3b,#4cd384);
---c-icms:light-dark(#3a3d44,#b9bcc3);--c-iss:light-dark(#6b6f78,#8a8e97);--c-pis:light-dark(#9aa0aa,#62666e);--c-ipi:light-dark(#c7cbd2,#4a4d54);--c-cbs:#ff4f00;--c-ibs:#ffa070;--c-is:light-dark(#000,#fff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--field:#f7f8fa;--panel:light-dark(#fff,#1e2733);--ink:light-dark(#3c4858,#eef1f5);--mute:light-dark(#66707e,#9aa3b2);--line:light-dark(#dee2e6,#33404f);--brand:light-dark(#0574fa,#368efa);--acc:#f9631f;--acct:light-dark(#c94a0f,#ff8a52);--pos:light-dark(#0574fa,#5aa6ff);
+--c-icms:light-dark(#3c4858,#b9c2cf);--c-iss:light-dark(#66707e,#8c98a4);--c-pis:light-dark(#8890a4,#5c6778);--c-ipi:light-dark(#c3c9d3,#465263);--c-cbs:#f9631f;--c-ibs:#f9a07b;--c-is:light-dark(#212529,#fff)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -27,20 +27,20 @@ form{background:var(--panel);border:1px solid var(--line);border-radius:10px;pad
 fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
 legend{font-weight:700;font-size:15px;margin-bottom:6px}
 label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:44px;width:100%}
-input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .seg button{font:inherit;font-size:15px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:6px}
 .seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
 .chk{display:flex;gap:10px;align-items:center;color:var(--ink)}
-.chk input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--brand)}
 .hint{font-size:13px;color:var(--mute);margin:0}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
-.card.y27{border-color:var(--acc)}
+.card.y27{border-color:var(--brand);box-shadow:inset 0 4px 0 var(--brand)}
 .yr{font-size:28px;font-weight:700;line-height:1}
 .sub{font-size:14px;color:var(--mute)}
 .big{font-size:clamp(24px,2.8vw,32px);font-weight:700;line-height:1.1;margin:2px 0 0;font-variant-numeric:tabular-nums}
@@ -76,20 +76,20 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:8px 0 18px}
 @media(max-width:640px){.tl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .tl div{border-top:4px solid var(--line);padding:8px 10px 0 0;font-size:14px}
-.tl div.on{border-color:var(--acc)}
+.tl div.on{border-color:var(--brand)}
 .tl b{display:block;font-size:16px}
-a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
-.dark{background:var(--ink);color:var(--bg)}
+a{color:inherit;text-decoration-color:var(--brand);text-underline-offset:3px}
+.dark{background:#fff;color:var(--ink);border-top:4px solid var(--brand)}
 .dark .hint{color:inherit;opacity:.75}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>
 .ln.cost{color:var(--acct)}
-.prem{display:grid;gap:8px;background:var(--bg);border-radius:8px;padding:12px}
+.prem{display:grid;gap:8px;background:var(--field);border-radius:8px;padding:12px}
 .prem .chk{font-size:15px}
 .desc{font-size:14px;color:var(--ink);margin:0}
-.track .liq{background:var(--c-pis)}.track .cst{background:var(--acc)}.track .rcp{background:var(--pos)}
+.track .liq{background:var(--c-pis)}.track .cst{background:var(--acc)}.track .rcp{background:var(--brand)}
 </style>
 </head>
 <body>
@@ -161,7 +161,7 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
   <section aria-label="Resultado">
    <div class="cards" id="cards"></div>
    <div class="bars" id="bars"></div>
-   <div class="legend"><span><i class="" style="background:var(--c-pis)"></i>Valor do fornecedor sem tributos</span><span><i style="background:var(--acc)"></i>Tributo que vira custo</span><span><i style="background:var(--pos)"></i>Tributo recuperado como crédito</span></div>
+   <div class="legend"><span><i class="" style="background:var(--c-pis)"></i>Valor do fornecedor sem tributos</span><span><i style="background:var(--acc)"></i>Tributo que vira custo</span><span><i style="background:var(--brand)"></i>Tributo recuperado como crédito</span></div>
    <h2 style="margin-top:28px">Tributo que vira custo, item a item</h2>
    <div class="scroll"><table class="stack" id="tab"></table></div>
    <p class="hint" style="margin-top:8px">Tributo que vira custo é o tributo pago na nota menos o crédito que a empresa recupera.</p>
