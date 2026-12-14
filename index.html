@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora Reforma Tributária</title>
-<meta name="claude:search" content="Calculadora interativa que compara os tributos sobre consumo de uma empresa do Lucro Real antes da Reforma Tributária (PIS, Cofins, ICMS, ISS, IPI) com as fases de 2026 e 2027 (CBS, IBS, Imposto Seletivo). A pessoa informa preço de venda, compras e alíquotas e vê preço ao cliente, débitos, créditos e valor a recolher lado a lado, com barras de composição. Simulador de impostos, comparador de carga tributária.">
+<meta name="claude:search" content="Calculadora interativa do custo das compras de uma empresa do Lucro Real em 2026 e 2027 pela Reforma Tributária. A pessoa escolhe material ou serviço e o tipo do item (insumo, revenda, uso e consumo, imobilizado, energia, serviço essencial, administrativo, frete), ajusta as premissas de crédito e vê lado a lado ICMS, ISS, PIS, Cofins, IPI, CBS e IBS da nota, os créditos e o custo efetivo. Simulador de créditos tributários.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1e1f22);--ink:light-dark(#0b0b0c,#f1f1f2);--mute:light-dark(#5b5e64,#a3a6ad);--line:light-dark(#d3d5d9,#34363b);--acc:#ff4f00;--pos:light-dark(#0b7a3b,#4cd384);
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1e1f22);--ink:light-dark(#0b0b0c,#f1f1f2);--mute:light-dark(#5b5e64,#a3a6ad);--line:light-dark(#d3d5d9,#34363b);--acc:#ff4f00;--acct:light-dark(#c73d00,#ff7a3d);--pos:light-dark(#0b7a3b,#4cd384);
 --c-icms:light-dark(#3a3d44,#b9bcc3);--c-iss:light-dark(#6b6f78,#8a8e97);--c-pis:light-dark(#9aa0aa,#62666e);--c-ipi:light-dark(#c7cbd2,#4a4d54);--c-cbs:#ff4f00;--c-ibs:#ffa070;--c-is:light-dark(#000,#fff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -21,8 +21,8 @@ h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;margin:0 0 14px;font-weight:
 h3{font-size:17px;margin:0 0 6px}
 p{margin:0 0 10px;max-width:70ch}
 .lede{color:var(--mute);font-size:17px}
-.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
 form{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:14px}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
 legend{font-weight:700;font-size:15px;margin-bottom:6px}
@@ -30,31 +30,38 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:44px;width:100%}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.seg button{font:inherit;font-size:14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:6px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:6px}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .chk{display:flex;gap:10px;align-items:center;color:var(--ink)}
 .chk input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
 .hint{font-size:13px;color:var(--mute);margin:0}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
-.card.now{border-color:var(--acc)}
-.yr{font-size:14px;color:var(--mute)}
-.big{font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.1;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.card.y27{border-color:var(--acc)}
+.yr{font-size:28px;font-weight:700;line-height:1}
 .sub{font-size:14px;color:var(--mute)}
+.big{font-size:clamp(24px,2.8vw,32px);font-weight:700;line-height:1.1;margin:2px 0 0;font-variant-numeric:tabular-nums}
 .delta{font-weight:500;font-size:14px}
-.up{color:var(--acc)}.down{color:var(--pos)}
-.kv{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-top:1px solid var(--line);padding-top:6px;margin-top:6px;font-variant-numeric:tabular-nums}
-.bars{margin-top:20px;display:grid;gap:12px}
-.bar{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center}
-.bar b{font-size:14px}
+.up{color:var(--acct)}.down{color:var(--pos)}
+.lines{margin:12px 0 0;font-variant-numeric:tabular-nums}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:15px;padding:5px 0;border-top:1px solid var(--line)}
+.ln span:last-child{text-align:right}
+.ln.new{color:var(--acct);font-weight:500}
+.ln.off{color:var(--mute);text-decoration:line-through}
+.ln.tot{font-weight:700;border-top:2px solid var(--ink)}
+.ln.cr{color:var(--pos)}
+.tag{display:inline-block;font-size:12px;border:1px solid currentColor;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px;font-weight:500;text-decoration:none}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.bars{margin-top:24px;display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center}
+.bar b{font-size:15px}
 .track{display:flex;height:34px;border-radius:4px;overflow:hidden;background:var(--line)}
 .track span{height:100%}
-.track .net{background:var(--panel);border:1px dashed var(--line)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+.track .net{background:var(--panel);border:1px dashed var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;background:var(--panel);border-radius:10px;overflow:hidden}
@@ -62,7 +69,6 @@ th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);font
 th:first-child,td:first-child{text-align:left}
 thead th{font-size:14px;color:var(--mute);font-weight:500}
 tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
-tr.info td{color:var(--mute);font-style:italic}
 .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 @media(max-width:800px){.notes{grid-template-columns:minmax(0,1fr)}}
 .notes ul{margin:0;padding-left:18px}
@@ -78,16 +84,23 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.ln.cost{color:var(--acct)}
+.prem{display:grid;gap:8px;background:var(--bg);border-radius:8px;padding:12px}
+.prem .chk{font-size:15px}
+.desc{font-size:14px;color:var(--ink);margin:0}
+.track .liq{background:var(--c-pis)}.track .cst{background:var(--acc)}.track .rcp{background:var(--pos)}
+</style>
 </head>
 <body>
 <header class="band">
  <div class="wrap">
-  <h1>Antes e depois da Reforma Tributária</h1>
-  <p class="lede">Empresa no Lucro Real. Informe uma venda típica e as compras que geram crédito, e veja o que muda nos tributos sobre consumo em 2026 (ano de teste) e em 2027 (CBS cheia, fim do PIS e da Cofins).</p>
+  <h1>Custo das compras: 2026 e 2027 lado a lado</h1>
+  <p class="lede">Empresa no Lucro Real, regra geral. Escolha se a compra é de material ou de serviço e o tipo do item: as premissas de crédito mudam com ele. A calculadora mostra cada tributo da nota de compra, incluindo CBS e IBS, o que vira crédito e o custo efetivo em cada ano.</p>
   <div class="tl">
-   <div class="on"><b>Até 2025</b>PIS, Cofins, ICMS, ISS, IPI</div>
-   <div class="on"><b>2026</b>CBS 0,9% + IBS 0,1% destacados, sem custo extra</div>
-   <div class="on"><b>2027</b>CBS 10,4% + IBS 0,1%, IS começa, PIS e Cofins acabam</div>
+   <div><b>Até 2025</b>PIS, Cofins, ICMS, ISS, IPI</div>
+   <div class="on"><b>2026</b>Tudo igual, mais CBS 0,9% e IBS 0,1% de teste</div>
+   <div class="on"><b>2027</b>PIS e Cofins saem, CBS 10,4% e IBS 0,1% com crédito amplo</div>
    <div><b>2029 a 2033</b>ICMS e ISS caem aos poucos, IBS sobe</div>
   </div>
  </div>
@@ -97,47 +110,48 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
  <div class="wrap grid">
   <form id="f" autocomplete="off">
    <fieldset>
-    <legend>Atividade</legend>
-    <div class="seg" role="group" aria-label="Atividade" id="tipo">
-     <button type="button" data-v="com">Comércio</button>
-     <button type="button" data-v="ind">Indústria</button>
+    <legend>O que a empresa compra</legend>
+    <div class="seg" role="group" aria-label="Tipo de compra" id="tipo">
+     <button type="button" data-v="mat">Material</button>
      <button type="button" data-v="serv">Serviço</button>
     </div>
+    <label>Tipo do item<select id="cat"></select></label>
+    <p class="desc" id="cat-d"></p>
    </fieldset>
    <fieldset>
-    <legend>Venda (valor da nota hoje)</legend>
-    <label>Preço total ao cliente, R$<input id="T" type="number" inputmode="decimal" min="0" step="100" value="100000"></label>
+    <legend>Nota de compra (valor em 2026)</legend>
+    <label>Valor total da nota, R$<input id="T" type="number" inputmode="decimal" min="0" step="100" value="10000"></label>
     <div class="row2">
-     <label id="l-icms">ICMS, %<input id="icms" type="number" min="0" max="40" step="0.5" value="18"></label>
-     <label id="l-iss">ISS, %<input id="iss" type="number" min="2" max="5" step="0.5" value="5"></label>
-     <label id="l-ipi">IPI, %<input id="ipi" type="number" min="0" max="300" step="0.5" value="10"></label>
+     <label id="l-loc"><span id="loc-n">ICMS, %</span><input id="loc" type="number" min="0" max="40" step="0.5" value="18"></label>
+     <label id="l-ipi">IPI, %<input id="ipi" type="number" min="0" max="300" step="0.5" value="0"></label>
     </div>
    </fieldset>
    <fieldset>
-    <legend>Compras com direito a crédito</legend>
-    <label>Valor total das notas de entrada, R$<input id="Tc" type="number" inputmode="decimal" min="0" step="100" value="40000"></label>
-    <div class="row2">
-     <label>ICMS na compra, %<input id="icmsC" type="number" min="0" max="40" step="0.5" value="12"></label>
-     <label>IPI na compra, %<input id="ipiC" type="number" min="0" max="300" step="0.5" value="0"></label>
+    <legend>Premissas do item (hoje e 2026)</legend>
+    <div class="prem">
+     <label class="chk" id="l-cI"><input id="cI" type="checkbox"> Credita ICMS</label>
+     <label class="chk"><input id="cP" type="checkbox"> Credita PIS e Cofins</label>
+     <label class="chk" id="l-cIPI"><input id="cIPI" type="checkbox"> Credita IPI</label>
     </div>
+    <legend style="margin-top:6px">Premissas do item (2027)</legend>
+    <div class="prem">
+     <label class="chk"><input id="cC" type="checkbox"> Credita CBS e IBS</label>
+     <label>CBS e IBS do item
+      <select id="red">
+       <option value="0">Alíquota padrão (regra geral)</option>
+       <option value="30">Redução de 30%</option>
+       <option value="60">Redução de 60% (saúde, educação, insumos agropecuários e outros)</option>
+       <option value="100">Alíquota zero (cesta básica e outros)</option>
+      </select>
+     </label>
+     <label class="chk" id="l-zfm"><input id="zfm" type="checkbox"> IPI mantido em 2027 (Zona Franca)</label>
+    </div>
+    <p class="hint">As premissas vêm do tipo do item e podem ser ajustadas.</p>
    </fieldset>
    <fieldset>
-    <legend>Regras novas</legend>
-    <label>Tratamento da CBS e do IBS na sua venda
-     <select id="red">
-      <option value="0">Alíquota padrão</option>
-      <option value="30">Redução de 30% (profissões regulamentadas)</option>
-      <option value="60">Redução de 60% (saúde, educação, alimentos e outros)</option>
-      <option value="100">Alíquota zero (cesta básica e outros)</option>
-     </select>
-    </label>
-    <label>Imposto Seletivo na venda, % (2027)<input id="is" type="number" min="0" max="100" step="0.1" value="0"></label>
-    <label class="chk" id="l-zfm"><input id="zfm" type="checkbox"> Produto com IPI mantido em 2027 (Zona Franca)</label>
-   </fieldset>
-   <fieldset>
-    <legend>Em 2027 a empresa vai…</legend>
-    <div class="seg two" role="group" aria-label="Preço em 2027" id="modo">
-     <button type="button" data-v="liq">Manter o líquido</button>
+    <legend>Em 2027 o fornecedor vai…</legend>
+    <div class="seg" role="group" aria-label="Preço do fornecedor em 2027" id="modo">
+     <button type="button" data-v="liq">Repassar</button>
      <button type="button" data-v="preco">Manter o preço</button>
     </div>
     <p class="hint" id="modo-h"></p>
@@ -147,10 +161,10 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
   <section aria-label="Resultado">
    <div class="cards" id="cards"></div>
    <div class="bars" id="bars"></div>
-   <div class="legend" id="legend"></div>
-   <h2 style="margin-top:28px">Tributo por tributo</h2>
+   <div class="legend"><span><i class="" style="background:var(--c-pis)"></i>Valor do fornecedor sem tributos</span><span><i style="background:var(--acc)"></i>Tributo que vira custo</span><span><i style="background:var(--pos)"></i>Tributo recuperado como crédito</span></div>
+   <h2 style="margin-top:28px">Tributo que vira custo, item a item</h2>
    <div class="scroll"><table class="stack" id="tab"></table></div>
-   <p class="hint" style="margin-top:8px">Valores em reais. "A recolher" é débito na venda menos crédito nas compras. Valor negativo é saldo credor.</p>
+   <p class="hint" style="margin-top:8px">Tributo que vira custo é o tributo pago na nota menos o crédito que a empresa recupera.</p>
   </section>
  </div>
 </main>
@@ -160,25 +174,22 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
   <div>
    <h2>Regras usadas</h2>
    <ul>
-    <li><b>Hoje (Lucro Real):</b> PIS 1,65% e Cofins 7,6% não cumulativos, calculados sem o ICMS na base (STF, Tema 69). ISS fica na base do PIS e da Cofins. Créditos de PIS e Cofins nas compras sem o ICMS (Lei 14.592/2023).</li>
-    <li><b>2026:</b> CBS 0,9% e IBS 0,1% (0,05% estadual e 0,05% municipal) destacados na nota. O valor é compensado com PIS e Cofins, e quem cumpre as obrigações acessórias fica dispensado de recolher (LC 214/2025, arts. 343 a 348). Por isso o custo extra é zero.</li>
-    <li><b>2027:</b> PIS e Cofins extintos. CBS com alíquota de referência de 10,5% aprovada pelo Senado em 9/12/2026 (PRS 76/2026, aguardando promulgação), menos 0,1 ponto pelo IBS de teste: <b>10,4%</b>. IBS 0,1%. IPI zerado, exceto produtos com industrialização incentivada na Zona Franca de Manaus.</li>
-    <li><b>Base da CBS e do IBS:</b> valor da operação sem ICMS, ISS, IPI e sem a própria CBS e IBS (por fora). O Imposto Seletivo entra na base (LC 214, art. 12).</li>
-    <li><b>Imposto Seletivo 2027:</b> alíquotas da MP 1.399/2026, cobrança a partir do início de fevereiro de 2027 (as fontes citam dia 1º ou 2). Informe a alíquota do seu produto no campo próprio.</li>
+    <li><b>Lucro Real hoje e em 2026:</b> crédito de PIS (1,65%) e Cofins (7,6%) só em insumos, revenda, energia, ativo imobilizado e alguns serviços (STJ, REsp 1.221.170, essencialidade), calculado sem o ICMS (Lei 14.592/2023). Crédito de ICMS de material de uso e consumo só a partir de 2033 (LC 87/1996, art. 33). Ativo imobilizado credita ICMS em 48 parcelas (CIAP).</li>
+    <li><b>2026:</b> CBS 0,9% e IBS 0,1% destacados na nota, por fora. São compensados com PIS e Cofins ou dispensados (LC 214/2025, arts. 343 a 348), então o crédito também é só informativo. Sem efeito no custo.</li>
+    <li><b>2027:</b> PIS e Cofins extintos. CBS de 10,4% (referência de 10,5% aprovada pelo Senado em 9/12/2026, PRS 76/2026, aguardando promulgação, menos 0,1 ponto do IBS) e IBS de 0,1%. Crédito amplo: tudo o que foi pago de CBS e IBS vira crédito, exceto bens e serviços de uso pessoal (LC 214, arts. 47 e 57). IPI zerado, exceto Zona Franca.</li>
+    <li><b>Base da CBS e do IBS:</b> valor da operação sem ICMS, ISS, IPI e sem a própria CBS e IBS. Em 2026 também sem PIS e Cofins (LC 214, art. 12).</li>
    </ul>
   </div>
   <div>
    <h2>Suposições desta versão</h2>
    <ul>
-    <li>"Manter o líquido": em 2027 a empresa ajusta o preço para receber o mesmo valor livre de tributos sobre consumo que recebe hoje. "Manter o preço": o cliente paga o mesmo total e a diferença fica com a empresa.</li>
-    <li>Em 2026 o preço não muda, já que a CBS e o IBS de teste não custam nada a mais.</li>
-    <li>Fornecedores também no regime normal, com alíquota padrão, repassando os novos tributos e mantendo o próprio líquido.</li>
+    <li>"Repassar": o fornecedor ajusta o preço para receber o mesmo líquido de 2026. "Manter o preço": o valor da nota antes da CBS e do IBS fica igual e o fornecedor absorve a diferença.</li>
+    <li>Fornecedor no regime normal (Lucro Real ou Presumido). Compras de fornecedor do Simples Nacional têm outra regra de crédito em 2027 e ficam para a próxima versão.</li>
     <li>CBS e IBS não entram na base do ICMS. Alguns estados (como o Paraná) entendem que entram a partir de 2027, e o tema está em disputa.</li>
-    <li>ICMS simplificado como alíquota única "por dentro", sem ST, DIFAL ou benefícios. IPI na venda creditado apenas na indústria.</li>
-    <li>A redução de alíquota escolhida vale só para a venda. Hoje a calculadora não aplica alíquota zero de PIS e Cofins para produtos da cesta básica.</li>
-    <li>Não considera IRPJ e CSLL, que não mudam com a reforma do consumo.</li>
+    <li>ICMS como alíquota única "por dentro", sem ST, DIFAL ou benefícios. O crédito de ICMS do imobilizado aparece pelo total, mas entra em 48 meses.</li>
+    <li>Imposto Seletivo nas compras não é considerado (não gera crédito).</li>
    </ul>
-   <p class="hint">Fontes: <a href="https://www.planalto.gov.br/ccivil_03/LEIS/LCP/Lcp214compilado.htm">LC 214/2025</a>, <a href="https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027">Senado, CBS 2027 (9/12/2026)</a>, <a href="https://www12.senado.leg.br/noticias/materias/2026/11/05/mp-define-as-aliquotas-do-imposto-seletivo-para-2027">Senado, MP do Imposto Seletivo</a>. Simulação educativa: confirme com sua contabilidade antes de decidir preços.</p>
+   <p class="hint">Fontes: <a href="https://www.planalto.gov.br/ccivil_03/LEIS/LCP/Lcp214compilado.htm">LC 214/2025</a>, <a href="https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027">Senado, CBS 2027 (9/12/2026)</a>. Simulação educativa: confirme com sua contabilidade antes de decidir.</p>
   </div>
  </div>
 </section>
@@ -187,115 +198,127 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 {
 const $=id=>document.getElementById(id);
 const PC=0.0925, PIS=0.0165, COF=0.076;
-const KEY='calc-rt-v1';
-const fields=['T','icms','iss','ipi','Tc','icmsC','ipiC','red','is','zfm'];
-let st={tipo:'ind',modo:'liq'};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st={...st,...s};for(const k of fields)if(s[k]!=null){if(k==='zfm')$(k).checked=s[k];else $(k).value=s[k]}}}catch(e){}
+const KEY='calc-rt-compra-v1';
+const CAT={
+ mat:[
+  {id:'insumo',n:'Insumo ou matéria-prima da produção',loc:'icms',r:18,ipi:5,cI:1,cP:1,cIPI:1,cC:1,d:'Matéria-prima, embalagem e produto intermediário usados para fabricar. Credita tudo hoje e em 2027.'},
+  {id:'revenda',n:'Mercadoria para revenda',loc:'icms',r:18,ipi:0,cI:1,cP:1,cIPI:0,cC:1,d:'Comprada para vender sem transformação. Comércio não credita IPI, que vira custo hoje.'},
+  {id:'consumo',n:'Material de uso e consumo',loc:'icms',r:18,ipi:0,cI:0,cP:0,cIPI:0,cC:1,d:'Escritório, limpeza, copa, peças sem relação direta com a produção. Hoje não credita ICMS, PIS nem Cofins. Em 2027 passa a creditar CBS e IBS.'},
+  {id:'imob',n:'Máquina ou equipamento (imobilizado)',loc:'icms',r:12,ipi:5,cI:1,cP:1,cIPI:1,cC:1,d:'Bem do ativo imobilizado. ICMS em 48 parcelas pelo CIAP. Em 2027 o crédito de CBS e IBS é imediato.'},
+  {id:'energia',n:'Energia elétrica',loc:'icms',r:18,ipi:0,cI:1,cP:1,cIPI:0,cC:1,d:'Credita PIS e Cofins. ICMS só na parte consumida na produção industrial: desmarque se for comércio ou escritório.'},
+  {id:'pessoal',n:'Uso pessoal (brindes, vestuário, alimentação)',loc:'icms',r:18,ipi:0,cI:0,cP:0,cIPI:0,cC:0,d:'Bens de uso pessoal de sócios e empregados: sem crédito hoje e sem crédito de CBS e IBS em 2027 (LC 214, art. 57). Uniforme e EPI exigidos por lei geram crédito.'}],
+ serv:[
+  {id:'sinsumo',n:'Serviço essencial à atividade',loc:'iss',r:5,ipi:0,cI:0,cP:1,cIPI:0,cC:1,d:'Manutenção de máquinas, industrialização por encomenda, serviços aplicados na produção. Credita PIS e Cofins hoje.'},
+  {id:'sadm',n:'Serviço administrativo',loc:'iss',r:5,ipi:0,cI:0,cP:0,cIPI:0,cC:1,d:'Contabilidade, consultoria, marketing, advocacia, TI administrativa. Hoje não credita. Em 2027 credita CBS e IBS.'},
+  {id:'frete',n:'Frete intermunicipal ou interestadual',loc:'icms',r:12,ipi:0,cI:1,cP:1,cIPI:0,cC:1,d:'Transporte com ICMS. Frete na compra de insumo ou na venda credita ICMS, PIS e Cofins.'},
+  {id:'fretem',n:'Frete dentro do município',loc:'iss',r:5,ipi:0,cI:0,cP:1,cIPI:0,cC:1,d:'Transporte municipal com ISS. Credita PIS e Cofins quando ligado à operação.'}]
+};
+let st={tipo:'mat',modo:'liq',cat:'insumo'};
+const fields=['T','loc','ipi','cI','cP','cIPI','cC','red','zfm'];
+const isChk=k=>['cI','cP','cIPI','cC','zfm'].includes(k);
+let saved=null;
+try{saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)st={...st,tipo:saved.tipo||st.tipo,modo:saved.modo||st.modo,cat:saved.cat||st.cat}}catch(e){}
 
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
-const pct=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const pct=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';
 const num=id=>Math.max(0,parseFloat($(id).value)||0);
+const cur=()=>CAT[st.tipo].find(c=>c.id===st.cat)||CAT[st.tipo][0];
 
-const TAX=[
- ['ICMS','icms','--c-icms'],['ISS','iss','--c-iss'],['PIS','pis','--c-pis'],['Cofins','cof','--c-pis'],
- ['IPI','ipi','--c-ipi'],['Imposto Seletivo','is','--c-is'],['CBS','cbs','--c-cbs'],['IBS','ibs','--c-ibs']];
+function fillCat(){
+ $('cat').innerHTML=CAT[st.tipo].map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
+ if(!CAT[st.tipo].some(c=>c.id===st.cat))st.cat=CAT[st.tipo][0].id;
+ $('cat').value=st.cat;
+}
+function applyCat(){
+ const c=cur();
+ $('loc').value=c.r;$('ipi').value=c.ipi;
+ $('cI').checked=!!c.cI;$('cP').checked=!!c.cP;$('cIPI').checked=!!c.cIPI;$('cC').checked=!!c.cC;
+ $('red').value='0';$('zfm').checked=false;
+}
 
 function calc(){
- const tipo=st.tipo, serv=tipo==='serv', ind=tipo==='ind';
- const i=serv?0:num('icms')/100, iss=serv?num('iss')/100:0;
- const ipiR=ind?num('ipi')/100:0;
- const T=num('T'), Tc=num('Tc'), ic=num('icmsC')/100, ipiC=num('ipiC')/100;
- const red=parseFloat($('red').value)/100, s=num('is')/100, zfm=$('zfm').checked;
-
- // cenários: pc = PIS+Cofins por dentro; cbs/ibs alíquotas; cobra = CBS/IBS somados ao preço e recolhidos
- const S=[
-  {k:'antes',nome:'Hoje',ano:'Regras até 2025',pc:PC,cbs:0,ibs:0,ipi:ipiR,s:0,cobra:false},
-  {k:'26',nome:'2026',ano:'Ano de teste',pc:PC,cbs:.009,ibs:.001,ipi:ipiR,s:0,cobra:false},
-  {k:'27',nome:'2027',ano:'CBS cheia',pc:0,cbs:.104,ibs:.001,ipi:zfm?ipiR:0,s,cobra:true}];
-
- // fração deduzida do preço sem tributos por fora (P)
- const ded=c=>serv?iss+c.pc+c.s:i+c.pc*(1-i)+c.s;
- const baseF=c=>serv?(1-iss-c.pc):(1-i)*(1-c.pc); // base CBS/IBS como fração de P (sem ICMS/ISS/PIS/Cofins)
- const ratePorFora=c=>c.cobra?(c.cbs+c.ibs)*(1-red)*baseF(c):0;
-
- // hoje
- const P0=T/(1+ipiR);
- const V0=P0*(1-ded(S[0]));
- // compras: líquido do fornecedor
- const Pc0=Tc/(1+ipiC);
- const Vc=Pc0*(1-ic)*(1-PC);
-
- return S.map(c=>{
-  let P;
-  if(c.k!=='27'||st.modo==='liq')P=c.k==='27'?V0/(1-ded(c)):P0;
-  else P=T/(1+ratePorFora(c)+c.ipi);
-  const B=P*baseF(c);
-  const d={icms:i*P,iss:iss*P,pis:serv?PIS*P:PIS*(1-i)*P,cof:serv?COF*P:COF*(1-i)*P,ipi:c.ipi*P,is:c.s*P,
-   cbs:c.cbs*(1-red)*B,ibs:c.ibs*(1-red)*B};
-  if(!c.pc){d.pis=0;d.cof=0}
-  const V=P*(1-ded(c));
-  const cliente=P+d.ipi+(c.cobra?d.cbs+d.ibs:0);
-  // compras no cenário (fornecedor mantém líquido)
-  const Pc=c.k==='27'?Vc/(1-ic):Pc0;
-  const ipiCc=c.k==='27'?0:ipiC*Pc;
-  const Bc=Pc*(1-ic)*(1-c.pc);
-  const cr={icms:serv?0:ic*Pc,iss:0,pis:PIS*(1-ic)*Pc*(c.pc?1:0),cof:COF*(1-ic)*Pc*(c.pc?1:0),ipi:ind?ipiCc:0,is:0,
-   cbs:c.cbs*Bc,ibs:c.ibs*Bc};
-  const pagoForn=Pc+ipiCc+(c.cobra?cr.cbs+cr.ibs:0);
-  const custo=pagoForn-Object.values(cr).reduce((a,b)=>a+b,0);
-  const rec={};let tot=0,info=0;
-  for(const [,k] of TAX){rec[k]=d[k]-cr[k];if(!c.cobra&&(k==='cbs'||k==='ibs'))info+=rec[k];else tot+=rec[k]}
-  const deb=Object.entries(d).reduce((a,[k,v])=>a+((!c.cobra&&(k==='cbs'||k==='ibs'))?0:v),0);
-  return {...c,P,V,cliente,d,cr,rec,tot,info,deb,custo,pagoForn,margem:V-custo};
+ const c=cur(), icmsLoc=c.loc==='icms';
+ const L=num('loc')/100, ipiR=icmsLoc&&st.tipo==='mat'?num('ipi')/100:0;
+ const T=num('T'), red=parseFloat($('red').value)/100, zfm=$('zfm').checked;
+ const cI=$('cI').checked&&icmsLoc, cP=$('cP').checked, cIPI=$('cIPI').checked, cC=$('cC').checked;
+ // fração do preço (sem IPI, CBS, IBS) que fica com o fornecedor
+ const keep=pc=>icmsLoc?(1-L)*(1-pc):(1-L-pc);
+ const baseF=pc=>icmsLoc?(1-L)*(1-pc):(1-L-pc);
+ const P0=T/(1+ipiR), V=P0*keep(PC);
+ const Y=[{k:'26',nome:'2026',ano:'Ano de teste',pc:PC,cbs:.009,ibs:.001,ipi:ipiR,teste:true},
+          {k:'27',nome:'2027',ano:'CBS cheia, sem PIS e Cofins',pc:0,cbs:.104*(1-red),ibs:.001*(1-red),ipi:zfm?ipiR:0,teste:false}];
+ return Y.map(y=>{
+  const P=y.k==='26'?P0:(st.modo==='liq'?V/keep(0):P0);
+  const B=P*baseF(y.pc);
+  const d={loc:L*P,pis:y.pc?(icmsLoc?PIS*(1-L):PIS)*P:0,cof:y.pc?(icmsLoc?COF*(1-L):COF)*P:0,ipi:y.ipi*P,cbs:y.cbs*B,ibs:y.ibs*B};
+  const cr={loc:cI?d.loc:0,pis:cP?d.pis:0,cof:cP?d.cof:0,ipi:cIPI?d.ipi:0,
+   cbs:y.teste?d.cbs:(cC?d.cbs:0),ibs:y.teste?d.ibs:(cC?d.ibs:0)};
+  const pago=P+d.ipi+(y.teste?0:d.cbs+d.ibs);
+  const crReal=Object.entries(cr).reduce((a,[k,v])=>a+(y.teste&&(k==='cbs'||k==='ibs')?0:v),0);
+  const tribReal=Object.entries(d).reduce((a,[k,v])=>a+(y.teste&&(k==='cbs'||k==='ibs')?0:v),0);
+  const forn=P-d.loc-d.pis-d.cof;
+  return {...y,L,P,d,cr,pago,crReal,tribReal,forn,custo:pago-crReal,locN:icmsLoc?'ICMS':'ISS'};
  });
 }
 
 function render(){
- const tipo=st.tipo;
- for(const b of document.querySelectorAll('#tipo button'))b.setAttribute('aria-pressed',b.dataset.v===tipo);
+ for(const b of document.querySelectorAll('#tipo button'))b.setAttribute('aria-pressed',b.dataset.v===st.tipo);
  for(const b of document.querySelectorAll('#modo button'))b.setAttribute('aria-pressed',b.dataset.v===st.modo);
- $('l-icms').hidden=tipo==='serv';$('l-iss').hidden=tipo!=='serv';$('l-ipi').hidden=tipo!=='ind';$('l-zfm').hidden=tipo!=='ind';
- $('modo-h').textContent=st.modo==='liq'?'O preço ao cliente muda para você receber o mesmo valor livre de tributos.':'O cliente paga o mesmo total e o seu líquido muda.';
+ const c=cur(), icmsLoc=c.loc==='icms';
+ $('cat-d').textContent=c.d;
+ $('loc-n').textContent=(icmsLoc?'ICMS':'ISS')+', %';
+ $('l-ipi').hidden=st.tipo!=='mat';$('l-cIPI').hidden=st.tipo!=='mat';$('l-zfm').hidden=st.tipo!=='mat';$('l-cI').hidden=!icmsLoc;
+ $('modo-h').textContent=st.modo==='liq'?'O fornecedor mantém o mesmo líquido de 2026 e o valor da nota muda.':'O fornecedor mantém o valor de 2026 e soma CBS e IBS por fora.';
 
- const R=calc(), h=R[0];
- const dl=(v,base,inv)=>{if(!base)return'';const x=v/base-1;if(Math.abs(x)<.0005)return'<span class="delta">igual a hoje</span>';const bad=inv?x<0:x>0;return`<span class="delta ${bad?'up':'down'}">${x>0?'+':''}${pct(x)} vs hoje</span>`};
- $('cards').innerHTML=R.map((r,n)=>`<div class="card${n===2?' now':''}">
-  <div class="yr">${r.nome} · ${r.ano}</div>
-  <div class="big">${brl(r.tot)}</div>
-  <div class="sub">a recolher ${n?dl(r.tot,h.tot):''}</div>
-  <div class="kv"><span>Cliente paga</span><b>${brl(r.cliente)}</b></div>
-  ${n?`<div class="kv"><span></span>${dl(r.cliente,h.cliente)}</div>`:''}
-  <div class="kv"><span>Seu líquido da venda</span><b>${brl(r.V)}</b></div>
-  ${n?`<div class="kv"><span></span>${dl(r.V,h.V,true)}</div>`:''}
-  <div class="kv"><span>Tributos na nota</span><b>${pct(r.cliente?r.deb/r.cliente:0)}</b></div>
-  ${r.info?`<div class="kv"><span>CBS e IBS de teste</span><b>${brl(r.info)}</b></div><div class="sub">destacados, compensados ou dispensados</div>`:''}
- </div>`).join('');
+ const R=calc(), a=R[0];
+ const TX=[['loc'],['pis','PIS'],['cof','Cofins'],['ipi','IPI'],['cbs','CBS'],['ibs','IBS']];
+ const rate=(r,k)=>({loc:r.L,pis:PIS,cof:COF,ipi:r.ipi,cbs:r.cbs,ibs:r.ibs})[k];
+ const dl=(v,base)=>{if(!base)return'';const x=v/base-1;if(Math.abs(x)<.0005)return'<span class="delta">igual a 2026</span>';return`<span class="delta ${x>0?'up':'down'}">${x>0?'+':''}${pct(x)} vs 2026</span>`};
+ $('cards').innerHTML=R.map((r,n)=>{
+  const nm=k=>k==='loc'?r.locN:TX.find(t=>t[0]===k)[1];
+  const tl=TX.map(([k])=>{
+   const v=r.d[k], gone=n===1&&(k==='pis'||k==='cof'||(k==='ipi'&&v<.5&&a.d.ipi>=.5));
+   if(v<.5&&!gone&&!(k==='cbs'||k==='ibs'))return'';
+   const tag=gone?`<span class="tag">${k==='ipi'?'zerado':'extinto'}</span>`:(k==='cbs'||k==='ibs')&&n===0?'<span class="tag">teste</span>':'';
+   const cls=gone?'off':(k==='cbs'||k==='ibs')&&v>=.5?'new':'';
+   return `<div class="ln ${cls}"><span>${nm(k)} ${gone||v<.5?'':pct(rate(r,k))}${tag}</span><span>${gone?'–':brl(v)}</span></div>`}).join('');
+  const cl=TX.map(([k])=>{
+   const v=r.cr[k];if(v<.5)return'';
+   const t=r.teste&&(k==='cbs'||k==='ibs');
+   return `<div class="ln cr"><span>${nm(k)}${t?'<span class="tag">teste</span>':''}</span><span>−${brl(v)}</span></div>`}).join('')||'<div class="ln"><span>Nenhum crédito</span><span>–</span></div>';
+  return `<div class="card${n?' y27':''}">
+   <div class="yr">${r.nome}</div><div class="sub">${r.ano}</div>
+   <div class="lines"><div class="ln"><span>Valor pago ao fornecedor</span><span><b>${brl(r.pago)}</b>${n?'<br>'+dl(r.pago,a.pago):''}</span></div></div>
+   <h3 style="margin-top:14px">Tributos na nota de compra</h3>
+   <div class="lines">${tl}</div>
+   <h3 style="margin-top:14px">Créditos para a empresa</h3>
+   <div class="lines">${cl}</div>
+   <div class="sub" style="margin-top:12px">Custo efetivo da compra</div>
+   <div class="big">${brl(r.custo)}</div>
+   ${n?dl(r.custo,a.custo):''}
+   ${r.teste?`<p class="note">CBS e IBS de teste: destacados na nota só para informação, sem cobrança a mais. Não mudam o custo.</p>`:''}
+  </div>`}).join('');
 
- const max=Math.max(...R.map(r=>r.cliente))||1;
- $('bars').innerHTML='<h3>Para onde vai o preço pago pelo cliente</h3>'+R.map(r=>{
-  const seg=TAX.map(([n,k,c])=>{const v=(!r.cobra&&(k==='cbs'||k==='ibs'))?0:r.d[k];return v>0?`<span title="${n}: ${brl(v)}" style="width:${v/max*100}%;background:var(${c})"></span>`:''}).join('');
-  return `<div class="bar"><b>${r.nome}</b><div class="track">${seg}<span class="net" title="Líquido da empresa: ${brl(r.V)}" style="width:${r.V/max*100}%"></span></div></div>`}).join('');
- const used=TAX.filter(([,k])=>R.some(r=>r.d[k]>0&&(r.cobra||!(k==='cbs'||k==='ibs'))));
- const seen=new Set();
- $('legend').innerHTML=used.filter(([n,,c])=>{const key=c;if(seen.has(key))return false;seen.add(key);return true}).map(([n,k,c])=>`<span><i style="background:var(${c})"></i>${k==='pis'?'PIS e Cofins':n}</span>`).join('')+'<span><i style="background:var(--panel);border:1px dashed var(--line)"></i>Líquido da empresa</span>';
+ const max=Math.max(...R.map(r=>r.pago))||1;
+ $('bars').innerHTML='<h3>Do valor pago, quanto é custo e quanto volta como crédito</h3>'+R.map(r=>{
+  const cost=r.custo-r.forn, rec=r.crReal;
+  return `<div class="bar"><b>${r.nome}</b><div class="track"><span class="liq" title="Fornecedor: ${brl(r.forn)}" style="width:${r.forn/max*100}%"></span><span class="cst" title="Tributo que vira custo: ${brl(cost)}" style="width:${Math.max(0,cost)/max*100}%"></span><span class="rcp" title="Crédito: ${brl(rec)}" style="width:${rec/max*100}%"></span></div></div>`}).join('');
 
- const rows=TAX.filter(([,k])=>R.some(r=>Math.abs(r.d[k])>0.5||Math.abs(r.cr[k])>0.5));
- const cell=(r,k)=>{const test=!r.cobra&&(k==='cbs'||k==='ibs');return `<td>${Math.abs(r.d[k])<.5&&Math.abs(r.cr[k])<.5?'–':brl(r.rec[k])+(test?' *':'')}</td>`};
- $('tab').innerHTML=`<thead><tr><th>Tributo</th>${R.map(r=>`<th>${r.nome}</th>`).join('')}</tr></thead><tbody>
-  ${rows.map(([n,k])=>`<tr${(k==='cbs'||k==='ibs')?'':''}><td>${n}</td>${R.map(r=>cell(r,k)).join('')}</tr>`).join('')}
-  <tr class="tot"><td>Total a recolher</td>${R.map(r=>`<td>${brl(r.tot)}</td>`).join('')}</tr>
-  <tr><td>Débitos na venda</td>${R.map(r=>`<td>${brl(r.deb)}</td>`).join('')}</tr>
-  <tr><td>Pago aos fornecedores</td>${R.map(r=>`<td>${brl(r.pagoForn)}</td>`).join('')}</tr>
-  <tr><td>Custo das compras sem créditos</td>${R.map(r=>`<td>${brl(r.custo)}</td>`).join('')}</tr>
-  <tr><td>Margem (líquido da venda menos custo)</td>${R.map(r=>`<td>${brl(r.margem)}</td>`).join('')}</tr>
-  ${R[1].info?`<tr class="info"><td>* 2026: CBS e IBS de teste, sem efeito no caixa</td><td></td><td></td><td></td></tr>`:''}
+ const rows=TX.filter(([k])=>R.some(r=>r.d[k]>.5));
+ const ct=(r,k)=>r.teste&&(k==='cbs'||k==='ibs')?0:r.d[k]-r.cr[k];
+ $('tab').innerHTML=`<thead><tr><th>Tributo</th><th>2026</th><th>2027</th><th>Diferença</th></tr></thead><tbody>
+  ${rows.map(([k,n])=>{const x=ct(R[0],k),y=ct(R[1],k);return `<tr><td>${k==='loc'?R[0].locN:n}</td><td>${brl(x)}</td><td>${brl(y)}</td><td>${brl(y-x)}</td></tr>`}).join('')}
+  <tr class="tot"><td>Tributo que vira custo</td><td>${brl(a.custo-a.forn)}</td><td>${brl(R[1].custo-R[1].forn)}</td><td>${brl(R[1].custo-R[1].forn-(a.custo-a.forn))}</td></tr>
+  <tr><td>Custo efetivo da compra</td><td>${brl(a.custo)}</td><td>${brl(R[1].custo)}</td><td>${brl(R[1].custo-a.custo)}</td></tr>
  </tbody>`;
- try{const o={tipo:st.tipo,modo:st.modo};for(const k of fields)o[k]=k==='zfm'?$(k).checked:$(k).value;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+ try{const o={tipo:st.tipo,modo:st.modo,cat:st.cat};for(const k of fields)o[k]=isChk(k)?$(k).checked:$(k).value;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
 }
 
-$('f').addEventListener('input',render);
+fillCat();
+if(saved&&saved.cat===st.cat){for(const k of fields)if(saved[k]!=null){if(isChk(k))$(k).checked=saved[k];else $(k).value=saved[k]}}else applyCat();
+$('f').addEventListener('input',e=>{if(e.target.id==='cat'){st.cat=e.target.value;applyCat()}render()});
 $('f').addEventListener('submit',e=>e.preventDefault());
-for(const b of document.querySelectorAll('#tipo button'))b.addEventListener('click',()=>{st.tipo=b.dataset.v;render()});
+for(const b of document.querySelectorAll('#tipo button'))b.addEventListener('click',()=>{if(st.tipo===b.dataset.v)return;st.tipo=b.dataset.v;st.cat='';fillCat();applyCat();render()});
 for(const b of document.querySelectorAll('#modo button'))b.addEventListener('click',()=>{st.modo=b.dataset.v;render()});
 render();
 }
